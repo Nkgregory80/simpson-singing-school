@@ -55,9 +55,9 @@ A better hosted option is Formspree, Basin or Netlify Forms. After choosing a pr
 
 1. Create a new GitHub repository, for example `simpson-singing-school`.
 2. Upload all files from this folder, ensuring `index.html` is at the repository root.
-3. In the repository, open **Settings → Pages**.
-4. Under **Build and deployment**, choose **Deploy from a branch**.
-5. Select the `main` branch and `/root`, then save.
+3. As a repository administrator, open **Settings → Pages**.
+4. Under **Build and deployment → Source**, select **GitHub Actions**. This one-time setup enables Pages; the workflow cannot enable it with its default token.
+5. Push to `main` or run **Deploy website to GitHub Pages** from the **Actions** tab.
 6. GitHub will provide the public website address after deployment.
 
 ## Custom domain
