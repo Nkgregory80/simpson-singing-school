@@ -1,0 +1,25 @@
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body { margin: 0; color: #17343c; background: #fffaf0; font: 20px/1.6 system-ui, sans-serif; }
+main { max-width: 650px; margin: auto; padding: 24px 18px 60px; }
+h1 { font-size: 1.9rem; line-height: 1.25; }
+h2 { font-size: 1.5rem; }
+.brand { color: #073f51; font-weight: bold; }
+label { display: block; font-weight: bold; margin-top: 22px; }
+input, textarea, button, .button { font: inherit; }
+input:not([type=checkbox]), textarea { width: 100%; padding: 12px; border: 2px solid #587079; border-radius: 8px; background: #fff; color: #17343c; }
+button, .button { display: block; width: 100%; padding: 16px; margin: 18px 0; border: 2px solid #073f51; border-radius: 10px; color: white; background: #073f51; text-align: center; text-decoration: none; font-weight: bold; cursor: pointer; min-height: 54px; }
+.secondary { color: #073f51; background: #fff; }
+.danger { color: #8b2020; border-color: #8b2020; background: #fff; }
+button:disabled { opacity: .6; cursor: wait; }
+:focus-visible { outline: 4px solid #b5750f; outline-offset: 3px; }
+.tick { display: flex; gap: 14px; align-items: center; font-weight: normal; }
+.tick input { width: 28px; height: 28px; flex: none; }
+.card { background: #fff; border: 1px solid #c8d4d6; padding: 18px; margin-top: 20px; border-radius: 10px; }
+.card button { display: inline-block; width: auto; margin: 14px 10px 0 0; }
+#status, #error { padding: 16px; border: 2px solid; border-radius: 8px; }
+#status { background: #e4f4e4; border-color: #245b24; }
+#error { background: #fff0f0; border-color: #8b2020; }
+img, video { max-width: 100%; max-height: 250px; display: block; }
+progress { width: 100%; height: 28px; }
+.help { margin-top: 36px; }

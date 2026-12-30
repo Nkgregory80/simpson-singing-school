@@ -16,6 +16,12 @@
 @media(max-width:560px){.container{width:min(100% - 28px,var(--max))}.header-inner{min-height:74px}.brand img{width:205px}.site-nav{top:70px}.hero{min-height:auto}.hero-grid{padding:42px 0 70px}.hero-copy{text-align:center}.hero-intro{font-size:1.08rem}.button-row,.hero-points{justify-content:center}.hero-points{display:grid;text-align:left}.music-orbit{width:66px;height:66px;font-size:35px;right:0}.section{padding:62px 0}.about-grid{gap:45px}.about-image:before{display:none}.service-card,.contact-form{padding:24px}.choir-grid{gap:20px}.contact-grid{gap:42px}.media-gallery{grid-template-columns:1fr}.media-badge{grid-column:auto;grid-template-columns:112px 1fr;gap:16px;padding:14px}.media-badge img{width:112px;height:112px}.pupil-testimonial{padding:26px 24px}.pupil-testimonial p{font-size:1.15rem}.footer-grid img{width:165px}}
 
 /* Interaction and enquiry enhancements */
+.gallery-updates{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:24px}
+.gallery-updates:not(:empty){margin-bottom:38px}
+.gallery-update{background:#fff;border:1px solid var(--line);border-radius:16px;padding:22px}
+.gallery-update p{white-space:pre-line;overflow-wrap:anywhere}
+.gallery-update img,.gallery-update video{width:100%;height:auto;border-radius:8px}
+.gallery-update video{max-height:600px;background:var(--teal-deep)}
 :focus-visible{outline:3px solid var(--gold);outline-offset:4px}
 .testimonial:before{content:none}
 .testimonial h3{margin-top:18px}

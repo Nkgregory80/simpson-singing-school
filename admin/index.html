@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Morag's website editor</title>
+  <link rel="icon" href="../assets/icons/favicon.svg">
+  <link rel="stylesheet" href="style.css">
+  <script src="editor.js" type="module"></script>
+</head>
+<body>
+<main>
+  <p class="brand">Simpson Singing School</p>
+  <p id="status" role="status" hidden></p>
+  <p id="error" role="alert" hidden></p>
+  <section id="loading"><h1>Opening your editor...</h1></section>
+  <section id="login" hidden>
+    <h1>Hello Morag</h1>
+    <p>Log in to change your website.</p>
+    <form>
+      <label for="email">Your email</label>
+      <input id="email" type="email" autocomplete="username" required>
+      <label for="password">Your password</label>
+      <input id="password" type="password" autocomplete="current-password" required>
+      <label class="tick"><input id="show-password" type="checkbox"> Show my password</label>
+      <button>Log in</button>
+    </form>
+    <button id="forgot" class="secondary">I have forgotten my password</button>
+    <a href="../">Back to the website</a>
+  </section>
+  <section id="recovery" hidden>
+    <h1>Choose a new password</h1>
+    <form>
+      <label for="new-password">New password (at least 12 characters)</label>
+      <input id="new-password" type="password" autocomplete="new-password" minlength="12" required>
+      <label for="again">Type it again</label>
+      <input id="again" type="password" autocomplete="new-password" minlength="12" required>
+      <button>Save my password</button>
+    </form>
+  </section>
+  <section id="home" hidden>
+    <h1>What would you like to do?</h1>
+    <button id="add">Add a picture, video or news</button>
+    <button id="words">Change the words</button>
+    <a class="button secondary" href="../#gallery" target="_blank" rel="noopener">See my website</a>
+    <h2>My gallery updates</h2>
+    <div id="posts"></div>
+    <p>The original pictures are kept. Your new updates appear above them.</p>
+    <button id="logout" class="secondary">Log out</button>
+  </section>
+  <section id="post" hidden>
+    <button class="secondary back">Back to the start</button>
+    <h1 id="post-heading">Add an update</h1>
+    <form>
+      <label for="title">Heading (optional)</label>
+      <input id="title" maxlength="200">
+      <label for="body">What have you been doing?</label>
+      <textarea id="body" rows="5" maxlength="5000"></textarea>
+      <div id="existing"></div>
+      <label for="file">Choose one picture or video (optional)</label>
+      <input id="file" type="file" accept="image/jpeg,image/png,image/webp,video/mp4,video/webm,video/quicktime">
+      <p>Pictures are made smaller automatically. Videos can be up to 50 MB. Uploading a long video may take a few minutes.</p>
+      <label for="alt">Describe the picture or video for visitors who cannot see it</label>
+      <input id="alt" maxlength="500">
+      <label class="tick"><input id="consent" type="checkbox"> I have permission from everyone shown. For children, I have their parent or guardian's permission.</label>
+      <div id="progress" hidden><progress max="100" value="0"></progress><p>Sending. Please keep this page open.</p></div>
+      <button>Save to my website</button>
+    </form>
+  </section>
+  <section id="wording" hidden>
+    <button class="secondary back">Back to the start</button>
+    <h1>Change the words</h1>
+    <form><div id="word-fields"></div><button>Save the words</button></form>
+  </section>
+  <section id="delete" hidden>
+    <h1>Remove this update?</h1>
+    <p id="delete-title"></p>
+    <p>This removes it from your website. You cannot undo it.</p>
+    <button class="back">No, keep it</button>
+    <button id="delete-confirm" class="danger">Yes, remove it</button>
+  </section>
+  <p class="help">Choose one task at a time. Wait for "Saved" before closing the page. When finished, log out.</p>
+</main>
+</body>
+</html>

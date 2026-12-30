@@ -29,6 +29,7 @@
   <link rel="icon" href="assets/icons/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="styles.css">
   <script src="script.js" defer></script>
+  <script src="cms/public.js" type="module"></script>
   <script type="application/ld+json">
     {
       "@context": "https://schema.org",
@@ -114,7 +115,7 @@
         <div class="hero-copy reveal">
           <p class="eyebrow">Singing and piano tuition in Westhill</p>
           <h1>Find Your Voice.<br><span>Sing with Confidence.</span></h1>
-          <p class="hero-intro">Friendly, expert music tuition for learners aged six to adult across Aberdeen and wider Aberdeenshire.</p>
+          <p class="hero-intro" data-editable="welcome" data-label="Welcome message">Friendly, expert music tuition for learners aged six to adult across Aberdeen and wider Aberdeenshire.</p>
           <div class="button-row">
             <a class="button button-primary" href="#contact">Book a lesson</a>
             <a class="button button-secondary" href="tel:+447818464546">Call Morag</a>
@@ -138,7 +139,7 @@
         <div class="about-copy reveal">
           <p class="eyebrow">Meet your teacher</p>
           <h2>About Morag Simpson</h2>
-          <p>Morag Simpson is a highly experienced and enthusiastic music teacher who has spent more than 50 years helping pupils develop their musicianship, confidence and enjoyment of performing. She is a member of the Royal Society of Musicians and the Musicians’ Union.</p>
+          <p data-editable="about" data-label="About Morag: opening paragraph">Morag Simpson is a highly experienced and enthusiastic music teacher who has spent more than 50 years helping pupils develop their musicianship, confidence and enjoyment of performing. She is a member of the Royal Society of Musicians and the Musicians’ Union.</p>
           <p>Alongside her teaching at OneSchool Global in Balmedie, Morag specialises in singing and piano tuition and directs several successful local choirs. Lessons are supportive, purposeful and shaped around each pupil—whether they are taking their first musical steps, preparing for an exam or returning to music as an adult.</p>
           <p>Morag has been leading her highly acclaimed choirs for 50 years, beginning with the Dolphin Choir, an offshoot of the Arion Choir, who performed on television and at Haddo House.</p>
           <p>Her teaching career has included roles as Director of Music at St Margaret’s, Aberdeen; Visiting Specialist; Director of Music at King’s Hall, Taunton; Vocal Animateur in Aberdeen; and part-time teacher of singing at Aberdeen City Music School.</p>
@@ -159,7 +160,7 @@
         <div class="section-heading reveal">
           <p class="eyebrow">Lessons for every age and ability</p>
           <h2>Learn, grow and enjoy making music</h2>
-          <p>Individual tuition is available for pupils aged six through to adult, from complete beginners to Grade 8 and beyond.</p>
+          <p data-editable="lessons" data-label="Lessons: introduction">Individual tuition is available for pupils aged six through to adult, from complete beginners to Grade 8 and beyond.</p>
         </div>
         <div class="card-grid">
           <article class="service-card reveal">
@@ -222,9 +223,10 @@
       <div class="container">
         <div class="section-heading reveal">
           <p class="eyebrow">Inside the music</p>
-          <h2>Spaces and sounds that inspire</h2>
-          <p>From first notes at the piano to the shared energy of singing together, music grows in welcoming, creative spaces.</p>
+          <h2 data-editable="gallery-heading" data-label="Gallery heading">Spaces and sounds that inspire</h2>
+          <p data-editable="gallery-intro" data-label="Gallery introduction">From first notes at the piano to the shared energy of singing together, music grows in welcoming, creative spaces.</p>
         </div>
+        <div id="gallery-updates" class="gallery-updates"></div>
         <div class="media-layout">
           <figure class="media-video reveal">
             <video controls playsinline preload="metadata" poster="assets/images/music-making-poster.png" aria-label="A special musical message">
@@ -277,7 +279,7 @@
         <div class="contact-copy reveal">
           <p class="eyebrow">Start your musical journey</p>
           <h2>Get in touch</h2>
-          <p>Ask about lesson availability, choir places or the right starting point for you or your child.</p>
+          <p data-editable="contact-intro" data-label="Contact: introduction">Ask about lesson availability, choir places or the right starting point for you or your child.</p>
           <div class="contact-details">
             <a href="mailto:Simpsonmorag@gmail.com"><span aria-hidden="true">✉</span>Simpsonmorag@gmail.com</a>
             <a href="tel:+447818464546"><span aria-hidden="true">☎</span>07818 464546</a>
@@ -315,6 +317,7 @@
       <a href="terms.html">Website terms</a>
       <a href="safeguarding.html">Safeguarding</a>
       <a href="accessibility.html">Accessibility</a>
+      <a href="admin/">Morag's login</a>
     </nav>
   </footer>
 </body>

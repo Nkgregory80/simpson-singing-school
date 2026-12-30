@@ -2,6 +2,61 @@
 
 A simple, responsive one-page website built with plain HTML, CSS and JavaScript. It works well with GitHub, Visual Studio Code and GitHub Pages, with no build tools required.
 
+## Morag's website editor
+
+The editor at `/admin/` lets Morag change the welcome message, the opening About
+paragraph, lessons introduction, gallery heading and introduction, and contact
+introduction. It adds, changes and removes updates in the existing gallery; the
+original gallery is unchanged. Other website wording still needs a code edit.
+
+**The editor will not work until a helper configures Supabase and Vercel.** Until
+then the original site remains visible. Do not send passwords, secret keys or
+service-role keys in GitHub or commit them to the repository.
+
+### One-time setup
+
+1. In Supabase, create a project in a suitable region. Check the pricing and data
+   processing arrangements, and review the privacy/cookie notices before publishing.
+2. In Authentication, disable public sign-ups. Create Morag's confirmed user in
+   **Authentication → Users** with her email and a strong password. Give it to her
+   privately, not in GitHub. Set up email delivery and add
+   `https://simpson-singing.school/admin/` to the allowed redirect URLs for
+   password recovery. Test the reset email. Supabase's default email delivery has
+   restrictions and may require custom SMTP for production.
+3. Run `supabase/setup.sql` in the SQL editor **once**. Copy Morag's user UUID
+   from Authentication, then run the commented-out `insert` at the bottom of the
+   script with her UUID. This grants only that user editor access.
+4. In Storage settings, set the global file size limit to **50 MB**. The gallery
+   bucket is public: uploaded pictures and videos are visible to anyone with their
+   URL. The database and bucket policies only let an authorised editor change them.
+5. In Vercel's project environment, set `SUPABASE_URL` to the project's HTTPS API
+   URL and `SUPABASE_PUBLISHABLE_KEY` to its **publishable** key (or legacy **anon**
+   key). These values are deliberately public. **Never use a secret or service-role
+   key.** Redeploy after setting the variables.
+6. Confirm the domain is actually served by this Vercel project. The existing
+   GitHub Pages workflow does not provide `/api/config` and cannot run the editor;
+   if the domain uses GitHub Pages instead, move the domain to Vercel before
+   enabling the editor. Do not change DNS without first verifying the live host.
+7. Test on the live site: log in, change and restore some wording, add a picture
+   and a video, edit and delete them, verify the gallery as a signed-out visitor,
+   log out and test password recovery. Check that unauthorised accounts and signed-out
+   visitors cannot edit via the Supabase API.
+
+The editor resizes JPEG, PNG and WebP pictures to JPEG and removes photo metadata.
+Videos are uploaded unchanged and may contain location or other metadata. Uploads
+larger than 6 MB are sent in one request, so poor connections can fail; retry or
+use a shorter video. Videos are limited to 50 MB. Check Supabase storage and egress
+allowances and costs, and arrange backups. Deleted media may remain in external
+caches; in case of deletion failure the editor asks the helper to remove it in
+Supabase Storage. Only publish photos or recordings after obtaining permission
+from everyone shown, including a parent or guardian for children.
+
+The editor uses necessary browser session storage for login, cleared on logout.
+Protect Morag's device, use a unique password, and remove her user from
+`site_admins` if access must be revoked. Password reset is by email; it depends on
+the configured Supabase mail service. For local checks, run `npm test` and
+`npm run build`; real authentication, RLS and uploads need a configured project.
+
 ## Open and edit in Visual Studio Code
 
 1. Unzip the package.
@@ -43,7 +98,7 @@ The included form prepares a pre-addressed message and opens the visitor’s ema
 
 ## Policies and cookies
 
-The footer links to the privacy notice, cookie policy, website terms, safeguarding policy and accessibility statement. The site does not currently set cookies or use analytics, advertising pixels, social media plugins or embedded third-party media, so it deliberately does not show a cookie consent banner. Update the cookie and privacy policies and add consent controls before introducing any non-essential tracking technology.
+The footer links to the privacy notice, cookie policy, website terms, safeguarding policy and accessibility statement. The editor uses essential browser session storage; the public site does not use analytics or advertising pixels. Update the policies and add consent controls before introducing non-essential tracking technology.
 
 A better hosted option is Formspree, Basin or Netlify Forms. After choosing a provider, add its form action in `index.html` and update the submit handler in `script.js`:
 
